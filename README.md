@@ -2,7 +2,7 @@
 
 An AI agent that answers questions like **"Summarize this quarter and identify the major risks"** from a project tracker that **keeps changing** (GitHub Issues). Instead of one vector search over a static PDF, it **plans** sub-questions, **calls tools through an MCP server**, collects **evidence**, writes an answer with **verified citations**, and **remembers** what matters across sessions. Every step is **traced**, both in the UI and in LangSmith, and the whole thing is measured by an **eval suite** against a basic-RAG baseline.
 
-![CI](https://github.com/your-username/agentic-rag/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/jiyapatel200407-max/agentic-rag/actions/workflows/ci.yml/badge.svg)
 
 > 📹 Demo video: _add link_ · 📊 Eval report: [`evals/results/report.md`](evals/results/report.md)
 
