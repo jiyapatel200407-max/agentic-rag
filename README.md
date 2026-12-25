@@ -61,17 +61,20 @@ flowchart LR
 
 Run `python -m evals.run_evals`. The suite has 30 questions in 5 categories: single-hop, multi-hop, aggregation, unanswerable (should refuse) and memory (needs a remembered priority).
 
-| metric | agent | baseline |
+| metric | agent | basic RAG |
 |---|---|---|
-| pass rate | _fill in_ | _fill in_ |
-| fact recall | | |
-| source recall | | |
-| citation coverage | | |
-| hallucinated citations | | |
-| avg latency (s) | | |
-| avg tokens | | |
+| pass rate (30 Qs) | **29/30 (97%)** | 13/30 (43%) |
+| aggregation | 7/7 | 1/7 |
+| multi-hop | 8/8 | 4/8 |
+| single-hop | 10/10 | 7/10 |
+| fact recall | 0.97 | 0.67 |
+| source recall | 0.99 | 0.78 |
+| citation coverage | 0.91 | 0.74 |
+| hallucinated citations | 0 | 0 |
+| avg latency | 43 s | 2.4 s |
+| avg tokens / LLM calls | 15.5k / 10.4 | 670 / 1 |
 
-_Copy the tables from `evals/results/report.md` here after running._
+The agent is far more accurate on multi-step questions at about 20x the cost; a router that skips planning for simple questions is the next optimization. Full report: [evals/results/report.md](evals/results/report.md)
 
 ## Run it
 

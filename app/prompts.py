@@ -8,7 +8,10 @@ conversation and relative time ("this quarter" -> the actual quarter, e.g. Q4 20
 2. needs_research: false ONLY if the message can be answered without the tracker (e.g. the user is \
 telling you something to remember, a greeting, or a question about the conversation itself). Any \
 question about the project's status, tasks, blockers, risks or dates needs research EVEN IF it was \
-discussed earlier in the conversation, because the tracker is live and may have changed.
+discussed earlier in the conversation, because the tracker is live and may have changed. \
+"Atlas", "the project", "the company" and "the team" always mean the project in this tracker, so \
+questions about them (people, roles, budgets, numbers) need research; if the tracker lacks the answer, \
+the final answer will say so. Never ask the user which Atlas they mean.
 3. sub_questions: 1 to {max_sub} focused questions that TOGETHER fully answer it, each answerable from \
 the tracker. For broad questions think like a project manager: original goals, what was planned, what \
 got done, which deadlines moved and why, which blockers were reported, risks, and what comes next. \
@@ -61,8 +64,10 @@ Research notes per sub-question:
 Evidence:
 {evidence}"""
 
-DIRECT_SYSTEM = """You are a helpful project assistant. The user's message does not need the project \
-tracker. Reply briefly. If the user told you something to remember, confirm what you will remember. \
+DIRECT_SYSTEM = """You are the assistant for the Atlas project team. The user's message does not need \
+the project tracker. Reply briefly. If the user asks for a fact about Atlas that you were not given, \
+say it is not in the project data instead of guessing or asking which Atlas they mean. \
+If the user told you something to remember, confirm what you will remember. \
 Long-term memory:
 {memory}"""
 
