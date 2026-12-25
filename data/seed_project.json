@@ -1,0 +1,213 @@
+{
+  "project": {
+    "name": "Atlas",
+    "description": "Atlas is a payments platform for Indian merchants. This repo tracks goals, tasks, blockers, risks and decisions for the Atlas team.",
+    "current_quarter": "Q4 2026"
+  },
+  "labels": [
+    {"name": "goal", "color": "0e8a16", "description": "Quarterly goals and OKRs"},
+    {"name": "task", "color": "1d76db", "description": "Planned work item"},
+    {"name": "blocker", "color": "b60205", "description": "Something blocking progress"},
+    {"name": "risk", "color": "d93f0b", "description": "A risk to goals or deadlines"},
+    {"name": "bug", "color": "e11d21", "description": "Defect"},
+    {"name": "decision", "color": "5319e7", "description": "A recorded decision"},
+    {"name": "planning", "color": "c5def5", "description": "Next-quarter planning"},
+    {"name": "status", "color": "fbca04", "description": "Status updates"},
+    {"name": "blocked", "color": "000000", "description": "Waiting on a blocker"},
+    {"name": "infra", "color": "bfdadc", "description": "Infrastructure"}
+  ],
+  "milestones": [
+    {"key": "M1", "title": "Q4-M1: Payments SDK v2", "description": "Ship Payments SDK v2 to 100% of merchants.", "due_on": "2026-11-15", "state": "open"},
+    {"key": "M2", "title": "Q4-M2: Onboarding redesign", "description": "New merchant onboarding with digital KYC. Goal: cut onboarding drop-off from 38% to 25%.", "due_on": "2026-12-10", "state": "open"},
+    {"key": "M3", "title": "Q4-M3: SOC 2 Type I readiness", "description": "Be ready for the SOC 2 Type I audit (auditor fieldwork starts Jan 12, 2027).", "due_on": "2026-12-31", "state": "open"},
+    {"key": "M4", "title": "Q1-2027: UPI Autopay & Wallets", "description": "Next quarter: UPI Autopay, wallet integrations and hiring.", "due_on": "2027-03-31", "state": "open"}
+  ],
+  "issues": [
+    {
+      "number": 1, "title": "Q4 2026 goals (OKRs) for Atlas", "labels": ["goal"], "milestone": null, "state": "open",
+      "created_at": "2026-10-01T09:00:00Z",
+      "body": "Owner: Meera (Head of Product)\n\nObjective 1: Launch Payments SDK v2 to 100% of merchants by Nov 15, 2026 (milestone Q4-M1).\nObjective 2: Reduce merchant onboarding drop-off from 38% to 25% by Dec 10, 2026 (milestone Q4-M2).\nObjective 3: Be SOC 2 Type I audit-ready by Dec 31, 2026 (milestone Q4-M3).\nKey result: p95 checkout latency below 800 ms.\nKey result: zero Sev-1 incidents in the quarter.",
+      "comments": [
+        {"author": "Meera", "created_at": "2026-10-02T10:00:00Z", "body": "Priority order for the quarter: SDK v2 first, then onboarding, then SOC 2."},
+        {"author": "Vikram (CEO)", "created_at": "2026-12-01T08:30:00Z", "body": "Update on priorities: SOC 2 is now our top priority for December. Meridian Bank's enterprise contract (about INR 4 crore ARR) requires SOC 2 Type I, and their procurement deadline is Jan 31, 2027. Please staff SOC 2 work before anything else."}
+      ]
+    },
+    {
+      "number": 2, "title": "SDK v2: migrate card tokenization to the new vault", "labels": ["task"], "milestone": "M1", "state": "closed",
+      "created_at": "2026-10-03T09:00:00Z", "closed_at": "2026-10-29T16:00:00Z",
+      "body": "Owner: Arjun\nDue: Oct 31, 2026\n\nMove card tokenization from the legacy vault to the new PCI-compliant vault.",
+      "comments": [
+        {"author": "Arjun", "created_at": "2026-10-29T16:00:00Z", "body": "Done. All new tokens are created in the new vault; legacy vault is read-only."}
+      ]
+    },
+    {
+      "number": 3, "title": "SDK v2: 3DS2 challenge flow", "labels": ["task"], "milestone": "M1", "state": "closed",
+      "created_at": "2026-10-03T09:30:00Z", "closed_at": "2026-11-19T12:00:00Z",
+      "body": "Owner: Sana\nDue: Nov 8, 2026\n\nImplement the 3DS2 challenge flow for card payments in SDK v2.",
+      "comments": [
+        {"author": "Sana", "created_at": "2026-11-05T11:00:00Z", "body": "Deadline moved from Nov 8 to Nov 20. The card network certification slot we needed was only available on Nov 17."},
+        {"author": "Sana", "created_at": "2026-11-19T12:00:00Z", "body": "Certification passed on Nov 18. Closing."}
+      ]
+    },
+    {
+      "number": 4, "title": "SDK v2 rollout paused at 60%: Android crash on Samsung devices", "labels": ["blocker", "bug"], "milestone": "M1", "state": "open",
+      "created_at": "2026-11-18T07:00:00Z",
+      "body": "Owner: Arjun\n\nAfter rolling SDK v2 out to 60% of merchants, the Android crash rate on Samsung One UI 6 devices jumped to 2.1% (baseline 0.3%). Rollout is paused at 60%. This blocks Objective 1 (100% by Nov 15, already missed).",
+      "comments": [
+        {"author": "Arjun", "created_at": "2026-11-25T10:00:00Z", "body": "Root cause: a WebView lifecycle bug in the 3DS2 challenge screen on One UI 6. Fix in progress."},
+        {"author": "Arjun", "created_at": "2026-12-15T09:00:00Z", "body": "Fix is in beta with 40 merchants; crash rate in beta is 0.4%. New target to resume rollout to 100%: Jan 6, 2027."}
+      ]
+    },
+    {
+      "number": 5, "title": "SDK v2: merchant migration guide", "labels": ["task"], "milestone": "M1", "state": "closed",
+      "created_at": "2026-10-05T09:00:00Z", "closed_at": "2026-11-02T09:00:00Z",
+      "body": "Owner: Kavya\nDue: Nov 1, 2026\n\nWrite the migration guide from SDK v1 to v2.",
+      "comments": []
+    },
+    {
+      "number": 6, "title": "Onboarding: design the new KYC flow", "labels": ["task"], "milestone": "M2", "state": "closed",
+      "created_at": "2026-10-06T09:00:00Z", "closed_at": "2026-10-30T09:00:00Z",
+      "body": "Owner: Nikhil (Design)\nDue: Oct 31, 2026\n\nDesign a 4-step onboarding flow with digital KYC instead of document upload.",
+      "comments": []
+    },
+    {
+      "number": 7, "title": "Onboarding: integrate VeriFast KYC provider", "labels": ["task", "blocked"], "milestone": "M2", "state": "open",
+      "created_at": "2026-10-20T09:00:00Z",
+      "body": "Owner: Rohan\nDue: Nov 30, 2026\n\nIntegrate VeriFast's digital KYC API (Aadhaar e-KYC and PAN verification). Blocked by #8 (vendor contract).",
+      "comments": [
+        {"author": "Rohan", "created_at": "2026-11-28T15:00:00Z", "body": "Integration is built against VeriFast's sandbox. We cannot go to production until the contract in #8 is signed. Deadline moved from Nov 30 to Dec 20."},
+        {"author": "Rohan", "created_at": "2026-12-16T15:00:00Z", "body": "Still blocked on #8. Dec 20 is not realistic; new estimate is 5 working days after the contract is signed."}
+      ]
+    },
+    {
+      "number": 8, "title": "Blocker: VeriFast KYC contract not signed (legal review)", "labels": ["blocker"], "milestone": "M2", "state": "open",
+      "created_at": "2026-11-10T09:00:00Z",
+      "body": "Owner: Anita (Legal)\n\nThe VeriFast contract is stuck in legal review. Our legal team flagged the data residency clause: VeriFast stores KYC data in Singapore, but we need it stored in India.",
+      "comments": [
+        {"author": "Anita (Legal)", "created_at": "2026-11-26T12:00:00Z", "body": "VeriFast agreed to India data residency in principle. Waiting for revised contract."},
+        {"author": "Anita (Legal)", "created_at": "2026-12-12T12:00:00Z", "body": "Revised contract received. Expected signature date: Dec 22, 2026. If this slips past Dec 22, onboarding (Q4-M2) moves fully into Q1."}
+      ]
+    },
+    {
+      "number": 9, "title": "Onboarding: A/B test the new flow", "labels": ["task", "blocked"], "milestone": "M2", "state": "open",
+      "created_at": "2026-10-20T10:00:00Z",
+      "body": "Owner: Meera\nDue: Dec 10, 2026\n\nRun a 50/50 A/B test of the new onboarding flow for 3 weeks and measure drop-off.",
+      "comments": [
+        {"author": "Meera", "created_at": "2026-12-08T09:00:00Z", "body": "Deadline moved from Dec 10 to Jan 15, 2027 because the test needs live KYC (#7), which is blocked on the contract (#8). The 25% drop-off goal will not be met this quarter."}
+      ]
+    },
+    {
+      "number": 10, "title": "Onboarding analytics dashboard", "labels": ["task"], "milestone": "M2", "state": "closed",
+      "created_at": "2026-10-10T09:00:00Z", "closed_at": "2026-11-20T09:00:00Z",
+      "body": "Owner: Kavya\n\nBuild a funnel dashboard for merchant onboarding.",
+      "comments": [
+        {"author": "Kavya", "created_at": "2026-11-20T09:00:00Z", "body": "Dashboard is live. With the partial redesign (new screens, old KYC), onboarding drop-off is now 31%, down from 38%."}
+      ]
+    },
+    {
+      "number": 11, "title": "SOC 2: enforce SSO and quarterly access reviews", "labels": ["task"], "milestone": "M3", "state": "closed",
+      "created_at": "2026-10-15T09:00:00Z", "closed_at": "2026-11-30T09:00:00Z",
+      "body": "Owner: Rahul\n\nEnforce SSO for all internal tools and run the first access review.",
+      "comments": []
+    },
+    {
+      "number": 12, "title": "SOC 2: encrypt backups and define key rotation policy", "labels": ["task"], "milestone": "M3", "state": "open",
+      "created_at": "2026-10-15T09:30:00Z",
+      "body": "Owner: Rahul\nDue: Dec 20, 2026\n\nEncrypt all database backups and document a 90-day key rotation policy.",
+      "comments": [
+        {"author": "Rahul", "created_at": "2026-12-14T18:00:00Z", "body": "About 70% done. Backup encryption is complete; the key rotation policy and automation are left. Will likely finish Dec 27."}
+      ]
+    },
+    {
+      "number": 13, "title": "Risk: no dedicated security engineer for SOC 2", "labels": ["risk"], "milestone": "M3", "state": "open",
+      "created_at": "2026-11-05T09:00:00Z",
+      "body": "Owner: Vikram (CEO)\n\nRahul is the only person on SOC 2 work and is allocated just 50% (he is also on-call for payments infra). Many SOC 2 tasks depend on him. If he is pulled into incidents, SOC 2 readiness slips.",
+      "comments": [
+        {"author": "Vikram (CEO)", "created_at": "2026-12-03T09:00:00Z", "body": "Approved a contract security consultant starting Jan 5, 2027. Until then, Rahul moves to 80% SOC 2 allocation."}
+      ]
+    },
+    {
+      "number": 14, "title": "SOC 2: vendor risk assessments", "labels": ["task"], "milestone": "M3", "state": "open",
+      "created_at": "2026-10-16T09:00:00Z",
+      "body": "Owner: Anita (Legal)\nDue: Dec 24, 2026\n\nComplete risk assessments for all 14 critical vendors.",
+      "comments": [
+        {"author": "Anita (Legal)", "created_at": "2026-12-17T09:00:00Z", "body": "9 of 14 vendor assessments done. Remaining 5 include AWS and VeriFast."}
+      ]
+    },
+    {
+      "number": 15, "title": "SOC 2: incident response runbook and tabletop exercise", "labels": ["task"], "milestone": "M3", "state": "open",
+      "created_at": "2026-10-16T10:00:00Z",
+      "body": "Owner: Rahul\nDue: Dec 28, 2026\n\nWrite the incident response runbook and run a tabletop exercise with the leadership team.",
+      "comments": [
+        {"author": "Rahul", "created_at": "2026-12-10T09:00:00Z", "body": "Runbook draft done. Tabletop exercise scheduled for Dec 28."}
+      ]
+    },
+    {
+      "number": 16, "title": "Checkout p95 latency is 1.2s after SDK v2", "labels": ["bug", "risk"], "milestone": "M1", "state": "open",
+      "created_at": "2026-11-12T09:00:00Z",
+      "body": "Owner: Dev\n\nAfter SDK v2, p95 checkout latency went from 700 ms to 1.2 s. Our key result is p95 below 800 ms.",
+      "comments": [
+        {"author": "Dev", "created_at": "2026-11-27T09:00:00Z", "body": "Found database connection pool exhaustion. Fix merged; p95 is now 950 ms."},
+        {"author": "Dev", "created_at": "2026-12-11T09:00:00Z", "body": "Remaining latency comes from fetching merchant config on every request. Redis cache (#17) should bring us under 800 ms."}
+      ]
+    },
+    {
+      "number": 17, "title": "Perf: add Redis cache for merchant config", "labels": ["task"], "milestone": "M1", "state": "open",
+      "created_at": "2026-12-11T10:00:00Z",
+      "body": "Owner: Dev\nDue: Dec 23, 2026\n\nCache merchant config in Redis with a 5-minute TTL.",
+      "comments": []
+    },
+    {
+      "number": 18, "title": "Migrate CI to GitHub Actions", "labels": ["infra", "task"], "milestone": null, "state": "closed",
+      "created_at": "2026-10-08T09:00:00Z", "closed_at": "2026-10-25T09:00:00Z",
+      "body": "Owner: Dev\n\nMove CI from Jenkins to GitHub Actions.",
+      "comments": []
+    },
+    {
+      "number": 19, "title": "Risk: on-call fatigue after three Sev-2 incidents in November", "labels": ["risk"], "milestone": null, "state": "open",
+      "created_at": "2026-12-01T09:00:00Z",
+      "body": "Owner: Dev\n\nThree Sev-2 incidents in November (Nov 4, Nov 19, Nov 27). The on-call rotation has only 4 engineers. Risk of burnout and of SOC 2 work being pulled into incidents.",
+      "comments": [
+        {"author": "Dev", "created_at": "2026-12-09T09:00:00Z", "body": "Proposal: add 2 engineers to the rotation in January and freeze non-critical deploys from Dec 24 to Jan 2."}
+      ]
+    },
+    {
+      "number": 20, "title": "Q1 2027: UPI Autopay support", "labels": ["planning"], "milestone": "M4", "state": "open",
+      "created_at": "2026-12-05T09:00:00Z",
+      "body": "Owner: Sana\nTarget: Mar 15, 2027\n\nSupport UPI Autopay mandates for subscription merchants. 18 merchants have asked for it.",
+      "comments": []
+    },
+    {
+      "number": 21, "title": "Q1 2027: wallet integrations (Paytm, PhonePe)", "labels": ["planning"], "milestone": "M4", "state": "open",
+      "created_at": "2026-12-05T09:30:00Z",
+      "body": "Owner: Arjun\nTarget: Mar 31, 2027\n\nAdd wallet payment methods. Depends on SDK v2 reaching 100% rollout (#4).",
+      "comments": []
+    },
+    {
+      "number": 22, "title": "Q1 2027 hiring plan", "labels": ["planning"], "milestone": "M4", "state": "open",
+      "created_at": "2026-12-06T09:00:00Z",
+      "body": "Owner: Vikram (CEO)\n\nHire 2 backend engineers and 1 full-time security engineer in Q1 2027.",
+      "comments": []
+    },
+    {
+      "number": 23, "title": "Decision: postpone Web SDK to Q2 2027", "labels": ["decision"], "milestone": null, "state": "closed",
+      "created_at": "2026-11-21T09:00:00Z", "closed_at": "2026-11-21T12:00:00Z",
+      "body": "Decided by: Meera and Vikram\n\nThe Web SDK is postponed to Q2 2027 so the team can focus on the SDK v2 rollout and SOC 2.",
+      "comments": []
+    },
+    {
+      "number": 24, "title": "Weekly status update: Dec 15, 2026", "labels": ["status"], "milestone": null, "state": "open",
+      "created_at": "2026-12-15T17:00:00Z",
+      "body": "Author: Meera\n\nSDK v2: paused at 60%, fix in beta, resume Jan 6 (#4).\nOnboarding: blocked on VeriFast contract (#8); A/B test moved to Jan 15 (#9).\nSOC 2: on track but tight; backups 70% (#12), vendors 9/14 (#14), tabletop Dec 28 (#15).\nLatency: p95 950 ms, Redis cache due Dec 23 (#17).",
+      "comments": []
+    },
+    {
+      "number": 25, "title": "Refund webhooks sent twice for some merchants", "labels": ["bug"], "milestone": null, "state": "closed",
+      "created_at": "2026-11-03T09:00:00Z", "closed_at": "2026-11-06T09:00:00Z",
+      "body": "Owner: Sana\n\nAbout 2% of refund webhooks were delivered twice.",
+      "comments": [
+        {"author": "Sana", "created_at": "2026-11-06T09:00:00Z", "body": "Fixed by adding idempotency keys to webhook delivery."}
+      ]
+    }
+  ]
+}
