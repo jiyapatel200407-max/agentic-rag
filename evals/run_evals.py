@@ -129,7 +129,7 @@ async def main():
     ap.add_argument("--only", default="", help="comma-separated item ids")
     ap.add_argument("--sleep", type=float, default=3.0)
     a = ap.parse_args()
-    items = json.loads((HERE / "dataset.json").read_text())
+    items = json.loads((HERE / "dataset.json").read_text(encoding="utf-8"))
     if a.only:
         items = [i for i in items if i["id"] in a.only.split(",")]
     if a.limit:
@@ -147,9 +147,9 @@ async def main():
     out = HERE / "results"
     out.mkdir(exist_ok=True)
     (out / "latest.json").write_text(json.dumps({"summary": {s: summarize(results[s]) for s in systems},
-                                                 "results": results}, indent=2))
+                                                 "results": results}, indent=2), encoding="utf-8")
     md = report(results)
-    (out / "report.md").write_text(md)
+    (out / "report.md").write_text(md, encoding="utf-8")
     print("\n" + md)
 
 
